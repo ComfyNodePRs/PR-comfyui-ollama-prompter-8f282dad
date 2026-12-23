@@ -1,0 +1,18 @@
+[project]
+name = "ollama-prompter"
+version = "1.0.0"
+description = "Adult (18+) scene picker and prompt builder for ComfyUI that works without any AI, plus an optional Ollama prompt writer, AI LoRA picker, Image to Prompt, generation scorer and image loaders."
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+classifiers = ["Operating System :: OS Independent"]
+
+[project.urls]
+Repository = "https://github.com/Koneko2640/comfyui-ollama-prompter"
+"Bug Tracker" = "https://github.com/Koneko2640/comfyui-ollama-prompter/issues"
+
+[tool.comfy]
+PublisherId = "koneko2640"
+DisplayName = "Ollama Prompter + NSFW Scene Builder"
+Icon = ""
+includes = []

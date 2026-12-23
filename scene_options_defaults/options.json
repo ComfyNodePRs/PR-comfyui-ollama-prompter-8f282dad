@@ -1,0 +1,766 @@
+{
+ "_how_to_add": "Add an option = add an object to 'options'. style: 'swatch' (color dots, each choice needs 'color'), 'segment' (buttons in a row), 'pills' (wrapping tags; choices may have a 'group'). Each choice's 'text' is what the AI writer is told. Optional: 'requires' {other_option: [allowed values, 'auto']} and 'skip_if_set' [other options] (this option is ignored when one of those is set). Refresh the ComfyUI page to see changes; no restart needed. A single choice can carry its own 'requires' ({} = always allowed). Multi-select: 'multi': true plus 'max_from': <option id> caps the picks at that option's chosen choice 'men' value (default_max when auto). For group acts, a choice's 'group_text' is used with {m} = 'the first man', 'the second man', ... A choice can also force a LoRA: \"lora\": {\"file\": \"krea2/x.safetensors\", \"weight\": 0.8} (or \"loras\": [several]) (applied by the Scene LoRAs node).",
+ "header": "USER OPTIONS (follow exactly; these replace the matching defaults):",
+ "options": [
+  {
+   "id": "hair",
+   "label": "Hair",
+   "style": "swatch",
+   "choices": [
+    {
+     "id": "black",
+     "label": "black",
+     "color": "#141414",
+     "text": "Hair: long black hair."
+    },
+    {
+     "id": "dark_brunette",
+     "label": "dark brunette",
+     "color": "#3b2516",
+     "text": "Hair: long dark brunette hair."
+    },
+    {
+     "id": "brunette",
+     "label": "brunette",
+     "color": "#5a3a22",
+     "text": "Hair: long brunette hair."
+    },
+    {
+     "id": "chestnut",
+     "label": "chestnut",
+     "color": "#7a4a2a",
+     "text": "Hair: long chestnut brown hair."
+    },
+    {
+     "id": "blonde",
+     "label": "blonde",
+     "color": "#e3c77a",
+     "text": "Hair: long blonde hair."
+    },
+    {
+     "id": "platinum",
+     "label": "platinum blonde",
+     "color": "#f1ead2",
+     "text": "Hair: long platinum blonde hair."
+    },
+    {
+     "id": "strawberry",
+     "label": "strawberry blonde",
+     "color": "#e0a27a",
+     "text": "Hair: long strawberry blonde hair."
+    },
+    {
+     "id": "ginger",
+     "label": "red (ginger)",
+     "color": "#b5532a",
+     "text": "Hair: long red ginger hair."
+    },
+    {
+     "id": "auburn",
+     "label": "auburn",
+     "color": "#7d2f1f",
+     "text": "Hair: long auburn hair."
+    },
+    {
+     "id": "pink",
+     "label": "pink",
+     "color": "#e89ab5",
+     "text": "Hair: long pastel pink hair."
+    },
+    {
+     "id": "silver",
+     "label": "silver",
+     "color": "#c9c9c9",
+     "text": "Hair: long silver hair."
+    }
+   ]
+  },
+  {
+   "id": "eyes",
+   "label": "Eyes",
+   "style": "swatch",
+   "choices": [
+    {
+     "id": "blue",
+     "label": "blue",
+     "color": "#4a8ad1",
+     "text": "Eyes: bright blue eyes."
+    },
+    {
+     "id": "green",
+     "label": "green",
+     "color": "#4e9a5a",
+     "text": "Eyes: green eyes."
+    },
+    {
+     "id": "hazel",
+     "label": "hazel",
+     "color": "#9a8a4a",
+     "text": "Eyes: hazel eyes."
+    },
+    {
+     "id": "brown",
+     "label": "brown",
+     "color": "#5a3a22",
+     "text": "Eyes: brown eyes."
+    },
+    {
+     "id": "grey",
+     "label": "grey",
+     "color": "#8a8f99",
+     "text": "Eyes: grey eyes."
+    },
+    {
+     "id": "amber",
+     "label": "amber",
+     "color": "#c08a2a",
+     "text": "Eyes: amber eyes."
+    }
+   ]
+  },
+  {
+   "id": "latex",
+   "label": "Latex",
+   "style": "segment",
+   "choices": [
+    {
+     "id": "on",
+     "label": "on",
+     "text": "Outfit: skin-tight shiny latex (as in the defaults)."
+    },
+    {
+     "id": "off",
+     "label": "off (nude)",
+     "text": "Outfit: she is completely nude, bare skin from head to toe (replaces the latex outfit)."
+    }
+   ]
+  },
+  {
+   "id": "latex_color",
+   "label": "Latex color",
+   "style": "swatch",
+   "requires": {
+    "latex": [
+     "on",
+     "auto"
+    ]
+   },
+   "choices": [
+    {
+     "id": "black",
+     "label": "black",
+     "color": "#0e0e0e",
+     "text": "Latex colour: glossy black latex."
+    },
+    {
+     "id": "red",
+     "label": "red",
+     "color": "#b3202a",
+     "text": "Latex colour: glossy red latex."
+    },
+    {
+     "id": "white",
+     "label": "white",
+     "color": "#f4f4f4",
+     "text": "Latex colour: glossy white latex."
+    },
+    {
+     "id": "pink",
+     "label": "pink",
+     "color": "#e46fa0",
+     "text": "Latex colour: glossy pink latex."
+    },
+    {
+     "id": "purple",
+     "label": "purple",
+     "color": "#6a3fb0",
+     "text": "Latex colour: glossy purple latex."
+    },
+    {
+     "id": "blue",
+     "label": "blue",
+     "color": "#2a5bd1",
+     "text": "Latex colour: glossy blue latex."
+    },
+    {
+     "id": "clear",
+     "label": "nude/clear",
+     "color": "#e8dcc8",
+     "text": "Latex colour: glossy transparent clear latex."
+    }
+   ]
+  },
+  {
+   "id": "oil",
+   "label": "Oil",
+   "style": "segment",
+   "choices": [
+    {
+     "id": "on",
+     "label": "on",
+     "text": "Skin: oiled, glossy and shiny all over."
+    },
+    {
+     "id": "off",
+     "label": "off",
+     "text": "Skin: natural, soft, smooth skin with a healthy matte glow (replaces the oiled skin)."
+    }
+   ]
+  },
+  {
+   "id": "breasts",
+   "label": "Breasts",
+   "style": "segment",
+   "choices": [
+    {
+     "id": "small",
+     "label": "small",
+     "text": "Breasts: small perky natural breasts."
+    },
+    {
+     "id": "medium",
+     "label": "medium",
+     "text": "Breasts: medium natural breasts."
+    },
+    {
+     "id": "large",
+     "label": "large",
+     "text": "Breasts: large natural breasts."
+    },
+    {
+     "id": "huge",
+     "label": "huge",
+     "text": "Breasts: huge natural breasts."
+    }
+   ]
+  },
+  {
+   "id": "futa",
+   "label": "Futa",
+   "style": "segment",
+   "choices": [
+    {
+     "id": "on",
+     "label": "on",
+     "text": "Futanari: she is a futanari, a stunning adult woman aged 18 to 21 (pick one age and write it as a number) who looks exactly like the strikingly beautiful glamour model from the defaults: a very feminine, pretty face with soft delicate features and makeup, a slender feminine frame with narrow shoulders, and a fully feminine adult body: full breasts, a slim waist, round hips, a beautiful adult feminine face and long hair, and between her thighs a large, thick, smooth erect penis with smooth hairless balls in place of a pussy. Use the word Futanari in the prompt and describe her penis clearly whenever it is in frame. Her penis must always be clearly visible and in focus; she has a penis and balls, never a pussy. Even during sex with a partner, her own erect penis and balls stay clearly visible in the picture (she never has a pussy). Her groin is cleanly shaved and completely hairless, no pubic hair at all. Between her balls and her ass there is only smooth skin (perineum), no vulva. Her penis follows the penis size option exactly when one is set (small = a short, slim little penis).",
+     "lora": {
+      "file": "krea2/FutanariPenis_ver2-Krea2.safetensors",
+      "weight": 0.7
+     },
+     "with_position": {
+      "missionary": "Missionary for her = anal: she lies on her back, knees pulled up, his cock buried deep in her ass (penetration clearly shown), her own cock resting up on her belly.",
+      "anal_missionary": "She lies on her back, knees pulled up, his cock buried deep in her ass (penetration clearly shown), her own cock resting up on her belly.",
+      "mating_press": "Mating press for her = anal: folded on her back, his cock buried deep in her ass (penetration clearly shown), her own cock pressed up against her belly.",
+      "cowgirl": "Cowgirl, shot from the front: she squats on top of him facing the camera, his cock buried deep in her ass (penetration clearly shown), her own cock bouncing in front of her.",
+      "reverse_cowgirl": "Reverse cowgirl, shot from the front: she faces the camera leaning back on her hands, her back to his chest, his cock buried deep in her ass (penetration clearly shown), her own cock standing up in front of her.",
+      "doggystyle": "Doggystyle for her = anal, shot from the side: on all fours, his cock buried deep in her ass (penetration clearly shown), her own cock hanging down between her thighs.",
+      "standing_doggy": "Standing doggy, side view: his cock buried deep in her ass (penetration clearly shown), her own cock hanging down.",
+      "bent_over": "Bent over, side view: his cock buried deep in her ass (penetration clearly shown), her own cock hanging down.",
+      "anal_doggy": "Doggy, side view: his cock buried deep in her ass (penetration clearly shown), her own cock hanging down between her thighs.",
+      "prone_bone": "Prone bone, side view: lying flat, his cock buried deep in her ass (penetration clearly shown), her own cock pressed under her.",
+      "spooning": "Spooning, front view: lying on her side, his cock buried deep in her ass (penetration clearly shown), her own cock in front of her.",
+      "blowjob": "Blowjob (no penetration in this act): shot from the side instead of POV so her own cock shows, she kneels and sucks his cock, her own erect cock pointing up between her thighs.",
+      "deepthroat": "Deepthroat (no penetration in this act): shot from the side instead of POV so her own cock shows, his cock deep in her throat, her own erect cock pointing up between her thighs.",
+      "handjob": "Handjob: she strokes his cock, her own erect cock visible.",
+      "titfuck": "Titfuck: his cock between her breasts, her own erect cock visible below."
+     },
+     "solo_text": "She is completely alone in the picture, no other person: she poses and shows off her own cock (she may stroke it).",
+     "partner_text": "With a partner, any vaginal sex becomes anal sex (he is in her ass), her own cock stays visible."
+    },
+    {
+     "id": "off",
+     "label": "off",
+     "text": ""
+    }
+   ],
+   "requires": {
+    "femboy": [
+     "off",
+     "auto"
+    ]
+   }
+  },
+  {
+   "id": "femboy",
+   "label": "Femboy",
+   "style": "segment",
+   "requires": {
+    "futa": [
+     "off",
+     "auto"
+    ]
+   },
+   "choices": [
+    {
+     "id": "on",
+     "label": "on",
+     "text": "Femboy: the main subject is an androgynous femboy who looks exactly like a beautiful girl: an adult aged 18 to 21 (pick one age and write it as a number, like the women) with a pretty, fully feminine adult face (soft features, full lips, long lashes, makeup), long styled hair, a feminine adult woman's figure: adult height, womanly hips, full thighs and a round butt, a mature adult face; never childlike, never petite or skinny, small perky breasts (or the breast size set in these options, if one is set), smooth hairless skin, and a large, thick, smooth erect penis with smooth hairless balls. Styled exactly like the woman would be (outfit, oil, makeup, pose) in a stylish adult apartment or bedroom. Use the words androgynous femboy in the prompt. Her penis must always be clearly visible and in focus, shown from the front or side; she has a penis and balls, never a pussy. Even during sex with a partner, her own erect penis and balls stay clearly visible in the picture (she never has a pussy). Her groin is cleanly shaved and completely hairless, no pubic hair at all. Between her balls and her ass there is only smooth skin (perineum), no vulva. Her penis follows the penis size option exactly when one is set (small = a short, slim little penis).",
+     "loras": [
+      {
+       "file": "krea2/FutanariPenis_ver2-Krea2.safetensors",
+       "weight": 0.7
+      },
+      {
+       "file": "krea2/femboy_krea2.safetensors",
+       "weight": 0.3
+      }
+     ],
+     "with_position": {
+      "missionary": "Missionary for her = anal: she lies on her back, knees pulled up, his cock buried deep in her ass (penetration clearly shown), her own cock resting up on her belly.",
+      "anal_missionary": "She lies on her back, knees pulled up, his cock buried deep in her ass (penetration clearly shown), her own cock resting up on her belly.",
+      "mating_press": "Mating press for her = anal: folded on her back, his cock buried deep in her ass (penetration clearly shown), her own cock pressed up against her belly.",
+      "cowgirl": "Cowgirl, shot from the front: she squats on top of him facing the camera, his cock buried deep in her ass (penetration clearly shown), her own cock bouncing in front of her.",
+      "reverse_cowgirl": "Reverse cowgirl, shot from the front: she faces the camera leaning back on her hands, her back to his chest, his cock buried deep in her ass (penetration clearly shown), her own cock standing up in front of her.",
+      "doggystyle": "Doggystyle for her = anal, shot from the side: on all fours, his cock buried deep in her ass (penetration clearly shown), her own cock hanging down between her thighs.",
+      "standing_doggy": "Standing doggy, side view: his cock buried deep in her ass (penetration clearly shown), her own cock hanging down.",
+      "bent_over": "Bent over, side view: his cock buried deep in her ass (penetration clearly shown), her own cock hanging down.",
+      "anal_doggy": "Doggy, side view: his cock buried deep in her ass (penetration clearly shown), her own cock hanging down between her thighs.",
+      "prone_bone": "Prone bone, side view: lying flat, his cock buried deep in her ass (penetration clearly shown), her own cock pressed under her.",
+      "spooning": "Spooning, front view: lying on her side, his cock buried deep in her ass (penetration clearly shown), her own cock in front of her.",
+      "blowjob": "Blowjob (no penetration in this act): shot from the side instead of POV so her own cock shows, she kneels and sucks his cock, her own erect cock pointing up between her thighs.",
+      "deepthroat": "Deepthroat (no penetration in this act): shot from the side instead of POV so her own cock shows, his cock deep in her throat, her own erect cock pointing up between her thighs.",
+      "handjob": "Handjob: she strokes his cock, her own erect cock visible.",
+      "titfuck": "Titfuck: his cock between her breasts, her own erect cock visible below."
+     },
+     "solo_text": "She is completely alone in the picture, no other person: she poses and shows off her own cock (she may stroke it).",
+     "partner_text": "With a partner, any vaginal sex becomes anal sex (he is in her ass), her own cock stays visible."
+    },
+    {
+     "id": "off",
+     "label": "off",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "penis",
+   "label": "Penis size",
+   "style": "segment",
+   "choices": [
+    {
+     "id": "small",
+     "label": "small",
+     "text": "Penis size (for every penis in the picture: the men's, and hers if she is a futanari or femboy): small: a short, slim penis, about 4 inches long. Always a smooth, even-skinned penis with no visible veins, smooth hairless balls and a cleanly shaved, hairless groin.",
+     "loras": [
+      {
+       "file": "krea2/penis_size_krea2_v2_loraholic.safetensors",
+       "weight": -3.0
+      }
+     ]
+    },
+    {
+     "id": "medium",
+     "label": "medium",
+     "text": "Penis size (for every penis in the picture: the men's, and hers if she is a futanari or femboy): medium: a modest penis, about 5 inches long and of normal thickness. Always a smooth, even-skinned penis with no visible veins, smooth hairless balls and a cleanly shaved, hairless groin."
+    },
+    {
+     "id": "average",
+     "label": "average",
+     "text": "Penis size (for every penis in the picture: the men's, and hers if she is a futanari or femboy): average: a natural, average penis, about 6 inches long and of normal thickness. Always a smooth, even-skinned penis with no visible veins, smooth hairless balls and a cleanly shaved, hairless groin."
+    },
+    {
+     "id": "large",
+     "label": "large",
+     "text": "Penis size (for every penis in the picture: the men's, and hers if she is a futanari or femboy): large: a large, thick penis, about 8 inches long, with full heavy balls. Always a smooth, even-skinned penis with no visible veins, smooth hairless balls and a cleanly shaved, hairless groin.",
+     "loras": [
+      {
+       "file": "krea2/penis_size_krea2_v2_loraholic.safetensors",
+       "weight": 1.0
+      },
+      {
+       "file": "krea2/penis_girth_krea2_loraholic.safetensors",
+       "weight": 0.8
+      }
+     ]
+    },
+    {
+     "id": "massive",
+     "label": "massive",
+     "text": "Penis size (for every penis in the picture: the men's, and hers if she is a futanari or femboy): massive: a massive, very thick penis, about 10 inches long and as thick as a wrist, with huge heavy balls. Always a smooth, even-skinned penis with no visible veins, smooth hairless balls and a cleanly shaved, hairless groin.",
+     "loras": [
+      {
+       "file": "krea2/penis_size_krea2_v2_loraholic.safetensors",
+       "weight": 1.7
+      },
+      {
+       "file": "krea2/penis_girth_krea2_loraholic.safetensors",
+       "weight": 1.3
+      }
+     ]
+    },
+    {
+     "id": "unrealistic",
+     "label": "unrealistic",
+     "text": "Penis size (for every penis in the picture: the men's, and hers if she is a futanari or femboy): unrealistic: an absurdly huge, monstrous penis about 12 inches long with an insane girth of about 10 inches around, thicker than a forearm, with enormous heavy balls. Describe it as gigantic and impossibly thick. Always a smooth, even-skinned penis with no visible veins, smooth hairless balls and a cleanly shaved, hairless groin.",
+     "loras": [
+      {
+       "file": "krea2/penis_size_krea2_v2_loraholic.safetensors",
+       "weight": 3.0
+      },
+      {
+       "file": "krea2/penis_girth_krea2_loraholic.safetensors",
+       "weight": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toy",
+   "label": "Toy",
+   "style": "segment",
+   "choices": [
+    {
+     "id": "dildo",
+     "label": "dildo",
+     "text": "Toy (must be clearly visible in the picture): a large, thick, bright neon purple jelly silicone dildo toy with a flat suction-cup base. She is actively using it: riding it, or pushing it deep into her pussy or ass with her hand, the toy sharp and in focus (always say its colour and the words silicone dildo toy). If she is a futanari or femboy, the toy goes in her ass and her own penis and balls stay clearly visible above it."
+    },
+    {
+     "id": "brutal",
+     "label": "brutal dildo",
+     "text": "Toy (must be clearly visible in the picture): a large, thick, glossy brutal dildo. She is actively using it: riding it, or pushing it deep into her pussy or ass with her hand, the toy sharp and in focus (use the words brutal dildo). If she is a futanari or femboy, the toy goes in her ass and her own penis and balls stay clearly visible above it.",
+     "lora": {
+      "file": "krea2/posing-with-dildo-krea2-e57-az420.safetensors",
+      "weight": 0.5
+     }
+    },
+    {
+     "id": "vibrator",
+     "label": "vibrator",
+     "text": "Toy (must be clearly visible in the picture): she is using a Hitachi Magic Wand vibrator, pressing its round head firmly against herself, the wand in her hand and in focus (write: is using a Hitachi Magic Wand vibrator). If she is a futanari or femboy, the toy goes in her ass and her own penis and balls stay clearly visible above it.",
+     "lora": {
+      "file": "krea2/wand-holding-krea2-e35-az420.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "plug",
+     "label": "butt plug",
+     "text": "Toy (must be clearly visible in the picture): a shiny jeweled butt plug seated in her ass, its jeweled base clearly visible between her cheeks, shot so it is in focus. If she is a futanari or femboy, the toy goes in her ass and her own penis and balls stay clearly visible above it. Shot from behind or below while she spreads her cheeks, so the plug is the focus.",
+     "lora": {
+      "file": "krea2/krea2raw_buttplug_v1.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "off",
+     "label": "off",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "sex",
+   "label": "Sex",
+   "style": "segment",
+   "skip_if_set": [
+    "position"
+   ],
+   "choices": [
+    {
+     "id": "on",
+     "label": "on",
+     "text": "Act: penetrative sex, his cock inside her (pick the position)."
+    },
+    {
+     "id": "off",
+     "label": "off (solo)",
+     "text": "Act: she is alone in the scene, posing and teasing the camera, showing her body (replaces the sex act and the partner)."
+    }
+   ]
+  },
+  {
+   "id": "partners",
+   "label": "Group",
+   "style": "segment",
+   "requires": {
+    "sex": [
+     "on",
+     "auto"
+    ]
+   },
+   "choices": [
+    {
+     "id": "couple",
+     "label": "couple",
+     "men": 1,
+     "text": "People: just her and one man."
+    },
+    {
+     "id": "ffm",
+     "label": "FFM",
+     "men": 1,
+     "text": "Group: threesome (FFM): her, a second gorgeous woman and one man, all in the frame."
+    },
+    {
+     "id": "fmm",
+     "label": "FMM",
+     "men": 2,
+     "text": "Group: threesome (FMM): her and two men; both men's cocks are in her at the same time."
+    },
+    {
+     "id": "ffmm",
+     "label": "FFMM",
+     "men": 2,
+     "text": "Group: foursome (FFMM): her, a second gorgeous woman and two men; both cocks are in the women."
+    },
+    {
+     "id": "fmmm",
+     "label": "FMMM",
+     "men": 3,
+     "text": "Group: foursome (FMMM): her and three men; all three cocks are in her or in her hands at the same time."
+    },
+    {
+     "id": "orgy",
+     "label": "orgy",
+     "men": 4,
+     "text": "Group: orgy: her at the centre with four men and two other gorgeous women, naked bodies all around her."
+    }
+   ]
+  },
+  {
+   "id": "position",
+   "label": "Position",
+   "style": "pills",
+   "requires": {
+    "sex": [
+     "on",
+     "auto"
+    ]
+   },
+   "choices": [
+    {
+     "id": "missionary",
+     "label": "missionary",
+     "text": "Act: missionary: she lies on her back, legs spread, his cock deep inside her pussy, POV from above.",
+     "group": "Penetration",
+     "group_text": "she lies on her back with her legs spread while {m} kneels between her thighs, his cock deep in her pussy",
+     "lora": {
+      "file": "krea2/K_missionaryvaginal.safetensors",
+      "weight": 0.6
+     },
+     "anal_lora": {
+      "file": "krea2/k_adrianomissioanry2.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "mating_press",
+     "label": "mating press",
+     "text": "Act: mating press: she lies on her back with her legs pushed back to her shoulders, his cock deep inside her pussy. Shot from the side so her face, breasts and the penetration are all clearly visible (never from behind the man).",
+     "group": "Penetration",
+     "group_text": "she lies on her back with her legs pushed back while {m} leans over her, his cock deep in her pussy",
+     "lora": {
+      "file": "krea2/K_matingpress.safetensors",
+      "weight": 0.4
+     },
+     "anal_lora": {
+      "file": "krea2/k_adrianomissioanry2.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "cowgirl",
+     "label": "cowgirl",
+     "text": "Act: cowgirl: she rides on top facing the camera, his cock inside her pussy, POV from below.",
+     "group": "Penetration",
+     "group_text": "she straddles and rides {m}, who lies on his back under her, his cock deep in her pussy",
+     "lora": {
+      "file": "krea2/cowgirl-Krea2Raw-e17-az420.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "reverse_cowgirl",
+     "label": "reverse cowgirl",
+     "text": "Act: reverse cowgirl: she rides on top facing away, ass toward the camera, his cock inside her pussy.",
+     "group": "Penetration",
+     "group_text": "she rides {m} facing away from him while he lies under her, his cock deep in her pussy"
+    },
+    {
+     "id": "doggystyle",
+     "label": "doggystyle",
+     "text": "Act: doggystyle: she is on all fours, back arched, ass up toward the camera, his cock inside her pussy from behind.",
+     "group": "Penetration",
+     "group_text": "she is on all fours while {m} kneels behind her, his cock deep in her pussy",
+     "lora": {
+      "file": "krea2/sex-from-behind_Krea2_V1.0.safetensors",
+      "weight": 0.6
+     },
+     "anal_lora": {
+      "file": "krea2/k_doggyadrianoanal.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "prone_bone",
+     "label": "prone bone",
+     "text": "Act: prone bone: she lies flat on her stomach, ass raised, his cock inside her pussy from behind.",
+     "group": "Penetration",
+     "group_text": "she lies on her stomach while {m} lies on top of her from behind, his cock in her pussy"
+    },
+    {
+     "id": "standing_doggy",
+     "label": "standing doggy",
+     "text": "Act: standing doggystyle: she stands bent forward, hands on a wall, his cock inside her pussy from behind.",
+     "group": "Penetration",
+     "group_text": "she stands bent forward while {m} stands behind her, his cock in her pussy",
+     "lora": {
+      "file": "krea2/sex-from-behind_Krea2_V1.0.safetensors",
+      "weight": 0.6
+     },
+     "anal_lora": {
+      "file": "krea2/k_doggyadrianoanal.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "bent_over",
+     "label": "bent over",
+     "text": "Act: bent over: she is bent over a table or sofa arm, ass toward the camera, his cock inside her from behind.",
+     "group": "Penetration",
+     "group_text": "she is bent over the furniture while {m} stands behind her, his cock in her pussy",
+     "lora": {
+      "file": "krea2/sex-from-behind_Krea2_V1.0.safetensors",
+      "weight": 0.6
+     },
+     "anal_lora": {
+      "file": "krea2/k_doggyadrianoanal.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "spooning",
+     "label": "spooning",
+     "text": "Act: spooning: they lie on their sides, her top leg lifted, his cock inside her pussy from behind.",
+     "group": "Penetration",
+     "group_text": "she lies on her side while {m} lies behind her, his cock in her pussy"
+    },
+    {
+     "id": "anal_doggy",
+     "label": "anal doggy",
+     "text": "Act: anal doggystyle: she is on all fours, ass up, his cock deep in her asshole from behind.",
+     "group": "Penetration",
+     "group_text": "she is on all fours while {m} kneels behind her, his cock deep in her ass",
+     "lora": {
+      "file": "krea2/k_doggyadrianoanal.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "anal_missionary",
+     "label": "anal missionary",
+     "text": "Act: anal missionary: she lies on her back, legs spread high, his cock deep in her asshole.",
+     "group": "Penetration",
+     "group_text": "she lies on her back with her legs held high while {m} kneels between them, his cock deep in her ass",
+     "lora": {
+      "file": "krea2/k_adrianomissioanry2.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "blowjob",
+     "label": "blowjob",
+     "text": "Act: blowjob: she kneels and sucks his cock, lips wrapped around the shaft, eye contact with the camera, POV from above.",
+     "group": "Oral and hands",
+     "group_text": "{m} stands beside her head and she sucks his cock, her lips wrapped around his shaft",
+     "lora": {
+      "file": "krea2/deepthroat_v2_krea2_3292840_epoch_20.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "deepthroat",
+     "label": "deepthroat",
+     "text": "Act: deepthroat: his whole cock deep in her throat, lips at the base, eyes watering, POV from above.",
+     "group": "Oral and hands",
+     "group_text": "{m} stands beside her head with his whole cock deep in her throat",
+     "lora": {
+      "file": "krea2/krea2-deepthroat-13epoc-k3nk.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "handjob",
+     "label": "handjob",
+     "text": "Act: handjob: she strokes his cock with both hands, eye contact with the camera.",
+     "group": "Oral and hands",
+     "group_text": "{m} stands beside her and she strokes his cock with her hand",
+     "lora": {
+      "file": "krea2/pov_handjob_krea2_epoch_20.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "footjob",
+     "label": "footjob",
+     "text": "Act: footjob: she sits back and strokes his cock between the soles of her feet, legs spread.",
+     "group": "Oral and hands",
+     "group_text": "{m} sits at her feet and she strokes his cock with the soles of her feet"
+    },
+    {
+     "id": "titfuck",
+     "label": "titfuck",
+     "text": "Act: titfuck: she squeezes her breasts around his cock, looking up at the camera. (titfuck, paizuri, penis between tits: his cock is squeezed between her breasts, no other penetration).",
+     "group": "Oral and hands",
+     "group_text": "{m} straddles her chest and she squeezes her breasts around his cock",
+     "lora": {
+      "file": "krea2/K_titfuck_Paizuri.safetensors",
+      "weight": 0.8
+     }
+    },
+    {
+     "id": "69",
+     "label": "69",
+     "text": "Act: 69: she lies on top of him sucking his cock while he licks her pussy.",
+     "group": "Oral and hands",
+     "group_text": "{m} lies under her and she bends down to suck his cock"
+    },
+    {
+     "id": "facesitting",
+     "label": "facesitting",
+     "text": "Act: facesitting: she sits on his face, grinding her pussy on his mouth, POV from below.",
+     "group": "Oral and hands",
+     "group_text": "{m} lies under her with her pussy on his mouth"
+    },
+    {
+     "id": "cunnilingus",
+     "label": "cunnilingus",
+     "text": "Act: cunnilingus: she lies back with legs spread while his tongue licks her pussy, POV from between her legs.",
+     "group": "Oral and hands",
+     "group_text": "{m} kneels between her legs licking her pussy",
+     "lora": {
+      "file": "krea2/krea_lez_v1.1-6000.safetensors",
+      "weight": 0.6
+     }
+    },
+    {
+     "id": "fingering",
+     "label": "fingering",
+     "text": "Act: fingering: his fingers slide inside her wet pussy while she lies back, legs spread.",
+     "group": "Oral and hands",
+     "group_text": "{m} slides his fingers into her pussy"
+    },
+    {
+     "id": "masturbating",
+     "label": "masturbating",
+     "text": "Act: masturbating: she is alone, legs spread, fingers rubbing and inside her pussy.",
+     "group": "Solo",
+     "requires": {},
+     "group_text": "she rubs her pussy with her fingers"
+    },
+    {
+     "id": "spread_posing",
+     "label": "spread posing",
+     "text": "Act: she is alone, lying back with her legs spread wide toward the camera, posing and showing everything.",
+     "group": "Solo",
+     "requires": {},
+     "group_text": "she spreads her legs wide toward the camera"
+    }
+   ],
+   "multi": true,
+   "max_from": "partners",
+   "default_max": 1
+  }
+ ]
+}
